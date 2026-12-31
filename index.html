@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 💗</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Quicksand', 'Comic Sans MS', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 192, 214, 0.7) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 175, 204, 0.7) 0%, transparent 45%),
+        linear-gradient(135deg, #fff0f5 0%, #ffe0eb 50%, #ffd6e7 100%);
+      overflow-x: hidden;
+      color: #6b3b4e;
+      position: relative;
+      padding: 20px 14px;
+    }
+
+    /* Hati melayang di latar belakang */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .floating-heart {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Konfeti */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Tombol Musik */
+    .music-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.9);
+      color: #d64575;
+      border: 2px solid #f7a8c4;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85em;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(214, 69, 117, 0.15);
+    }
+
+    /* Container Halaman */
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 390px;
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 0.45s ease;
+    }
+    .page.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Kartu Putih Berbingkai Pink */
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid #f7a8c4;
+      border-radius: 26px;
+      padding: 26px 20px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(214, 69, 117, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-family: 'Fredoka', cursive, sans-serif;
+      color: #d64575;
+      font-size: 1.6em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      font-size: 0.95em;
+      color: #7d4a5e;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .emoji-hero {
+      font-size: 64px;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Indikator Password Hati */
+    .heart-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 14px 0 18px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      font-size: 1.25em;
+      transition: transform 0.15s ease, color 0.15s ease;
+      color: #e89ab5;
+    }
+    .dot.filled {
+      color: #d64575;
+      transform: scale(1.2);
+    }
+
+    /* Keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 270px;
+      margin: 0 auto 14px;
+    }
+    .key {
+      background: #fff5f8;
+      border: 2px solid #f7a8c4;
+      border-radius: 16px;
+      padding: 12px 0;
+      font-size: 1.2em;
+      font-weight: 700;
+      font-family: 'Fredoka', sans-serif;
+      color: #b83260;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+      box-shadow: 0 3px 0 #f4b6cc;
+    }
+    .key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #f4b6cc;
+      background: #ffd6e7;
+    }
+    .key.empty {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      cursor: default;
+    }
+    .key.del {
+      background: #ffe3ee;
+      font-size: 1em;
+    }
+
+    .clue {
+      font-size: 0.88em;
+      color: #9e5c75;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .error-msg {
+      color: #d6284d;
+      font-size: 0.86em;
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    /* Tombol Utama */
+    .btn {
+      background: linear-gradient(135deg, #ff7aa8, #e84b82);
+      color: #fff;
+      border: 2px solid #ffd1e1;
+      padding: 12px 28px;
+      font-size: 1em;
+      font-weight: 700;
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(232, 75, 130, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: scale(1.05); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn-soft {
+      background: #fff5f8;
+      color: #c93b6b;
+      border: 2px solid #f7a8c4;
+      padding: 11px 20px;
+      font-size: 0.92em;
+      font-weight: 700;
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .btn-soft:hover { transform: scale(1.04); }
+
+    /* Kotak Surat Panjang di Slide 7 */
+    .letter-box {
+      background: #fff9fb;
+      border: 2px solid #f7b7cd;
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: left;
+      max-height: 55vh;
+      overflow-y: auto;
+      margin: 14px 0 18px;
+      font-size: 0.93em;
+      line-height: 1.65;
+      color: #633345;
+      box-shadow: inset 0 2px 10px rgba(214, 69, 117, 0.08);
+    }
+    .letter-box::-webkit-scrollbar { width: 6px; }
+    .letter-box::-webkit-scrollbar-thumb {
+      background: #f5a6c2;
+      border-radius: 999px;
+    }
+    .letter-box h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: #d64575;
+      font-size: 1.15em;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .letter-box p {
+      margin-bottom: 12px;
+    }
+    .letter-box p:last-child {
+      margin-bottom: 0;
+      font-weight: 700;
+      color: #d64575;
+      text-align: center;
+    }
+    .shake {
+      animation: shakeAnim 0.35s ease;
+    }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- File MP3 Musik Latar -->
+  <audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+
+  <canvas id="confettiCanvas"></canvas>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔇 Musik: Off</button>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- SLIDE 1: PASSWORD KEYPAD -->
+  <section class="page active" id="page1">
+    <div class="card" id="pwdCard">
+      <h1>hallo sayanggg!!<br>ada kejutan nihh 🤍</h1>
+      <p class="subtitle">coba masukin passwordnya duluu hihiii</p>
+      <div class="emoji-hero" style="font-size: 50px; margin-bottom: 4px;">🐥💕🐥</div>
+
+      <div class="heart-dots" id="heartDots"></div>
+
+      <div class="keypad">
+        <button class="key" onclick="pressNum('1')">1</button>
+        <button class="key" onclick="pressNum('2')">2</button>
+        <button class="key" onclick="pressNum('3')">3</button>
+        <button class="key" onclick="pressNum('4')">4</button>
+        <button class="key" onclick="pressNum('5')">5</button>
+        <button class="key" onclick="pressNum('6')">6</button>
+        <button class="key" onclick="pressNum('7')">7</button>
+        <button class="key" onclick="pressNum('8')">8</button>
+        <button class="key" onclick="pressNum('9')">9</button>
+        <button class="key empty" disabled></button>
+        <button class="key" onclick="pressNum('0')">0</button>
+        <button class="key del" onclick="delNum()">⌫</button>
+      </div>
+
+      <p class="clue">clue: tanggal spesial kitaa 🤍</p>
+      <div class="error-msg" id="pwdErr"></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: BERHASIL DIBUKA -->
+  <section class="page" id="page2">
+    <div class="card">
+      <div class="emoji-hero">🙈💖</div>
+      <h1>WAAAAA!!<br>berhasil dibukaaa 😭🤍</h1>
+      <p class="subtitle">ternyata kamu masih inget passwordnya hihiii</p>
+      <button class="btn" onclick="goTo(3)">tap disinii sayang ♡</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: PERTANYAAN LUCU -->
+  <section class="page" id="page3">
+    <div class="card">
+      <div class="emoji-hero">🥺💗</div>
+      <h1>sayanggg, udah siap masuk ke tahun yang baru bareng aku??</h1>
+      <div class="btn-row">
+        <button class="btn" onclick="goTo(4)">OF COURSEEEE!!</button>
+        <button class="btn-soft" onclick="teaseThink()">hmm pikir-pikir dulu</button>
+      </div>
+      <p class="error-msg" id="teaseMsg" style="color:#c93b6b; margin-top:12px;"></p>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: YEAYYYY -->
+  <section class="page" id="page4">
+    <div class="card">
+      <div class="emoji-hero">🎁🎀</div>
+      <h1>YEAYYYY!!</h1>
+      <p class="subtitle">makasih udah mau buka kejutan kecil dari aku. sekarang siap-siap yaa, ada pesan spesial buat manusia favorit akuuu 🤍</p>
+      <button class="btn" onclick="goTo(5)">GASSS BUKA!! ♡</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: HAPPY NEW YEAR 2027 -->
+  <section class="page" id="page5">
+    <div class="card">
+      <div class="emoji-hero">🥰✨</div>
+      <h1>HAPPY NEW YEAR 2027!!</h1>
+      <p class="subtitle">new year, new memories, but still the same person i wanna spend my days with. YOUUU!! 💗</p>
+      <button class="btn" onclick="goTo(6)">next surprise 🤍</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHEERS TO 2027 -->
+  <section class="page" id="page6">
+    <div class="card">
+      <div class="emoji-hero">📱💕</div>
+      <h1>CHEERS TO 2027!!</h1>
+      <p class="subtitle">makasih ya udah jadi salah satu cerita paling indah di hidup aku. i'm so lucky to have youuu! 🥹<br><br>more laughter, more hugs, more memories, and more us!!</p>
+      <button class="btn" onclick="goTo(7)">last one ♡</button>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: SURAT PANJANG -->
+  <section class="page" id="page7" style="max-width: 430px;">
+    <div class="card">
+      <h1>HAPPY NEW YEAR SAYANGGG!!!</h1>
+
+      <div class="letter-box">
+        <h2>selamat tahun baru sayangku🥳🤍</h2>
+
+        <p>hiii sayanggg, selamat tahun baru yaaaa!!!<br>
+        akhirnya kita sampai juga ditahun baru. sebelum semuanya mulai sibuk lagi, aku mau nyempetin buat bilang sesuatu ke manusia paling spesial yang aku punya. iyaaaa, kamuuuu!!😚</p>
+
+        <p>pertama-tama, makasih banyak yaaa udah hadir di hidup aku, makasih udah jadi bagian dari hari-hari aku, udah mau dengerin cerita random aku, nemenin aku, ngadepin sifat aku yang kadang ngeselin, dan tetep bertahan sama kau sampai sekarang. mungkin buat orang lain hal-hal itu sederhana, tapi buat aku semuanya berarti banget.</p>
+
+        <p>jujur ya sayang. aku seneng banget bisa kenal kamu. dari sekian banyak orang yang mungkin cuma lewat di hidup aku, ternyata ada kamu yang berhasil jadi seseorang yang punya tempay spesial di hati aku.💕</p>
+
+        <p>di tahun yang baru ini aku punya banyak harapan buat kita, aku pengen kita jadi lebih dewasa, lebih sabar, lebih terbuka, dan pastinya lebih ngerti satu sama lain. kalau ada masalah semoga kita bisa ngobrol baik-baik, bukan malah saling diem atay menjauh. aku mau kita sama-sama belajar buat mempertahankan sesuatu yang udah kita bangun bareng.</p>
+
+        <p>aku juga berharap semoga tahun ini jadi tahun yang baik buat kamu. semoga semua hal yang lagi kamu perjuangin bisa pelan-pelan tercapai, rezeki kamu dilancarkan, kesehatan kamu dijaga, dan semua doa yang selama ini kamu simpan bisa menemukan jalannya buat terkabul. jangan terlalu keras sama diri sendiri yaa, sayangg. kamu juga berhak istirahat dan bahagia.</p>
+
+        <p>kalau nantu ada hari-hari yang berat, please remember that you are not alone. kamu punya aku yang siap dengerin semua cerita kamu, nemenin kamu, dan jadi tempat kamu pulang ketika dunia lagi terasa capek. kamu nggak harus selalu keliatan kuat di depan aku. kalau capek, cerita aja, kalau sedih, nggak apa-apa buat nangis. aku pengen kamu bisa jadi diri sendiri ketika sama aku.</p>
+
+        <p>satu hal lagi yang pengen aku bilang, semoga di tahun ini kita punya lebih banyak kesempatan ketemu, bikin kenangan baru, pergi ketempat-tempat lucu, foto bareng, ketawa sampai lupa waktu, dan melakukan banyak hal sederhana yang nanti bakal kita rindukan. pokoknya aku mau lebih banyak cerita tentang kitaaaaa!!🥹</p>
+
+        <p>aku memang nggak bisa janji kalau semuanya bakal selalu indah, pasti ada hari ketika kita beda pendapat, ada salah paham, atau mungkin saling bikin kecewa. tapi aku mau kita selalu punya alasan buat memeperbaiki semuanya. bukan tentang siapa yang paling benar, tapi tentang gimana caranya kita tetap saling memilih dan saling menghargain.</p>
+
+        <p>thank you for being my favorite person. thank you for making ordanary days feel a little more special. aku harap kamu nggak pernah ngerasa kalau kamu itu biasa aja buat aku, karena honestly, having you is one of mu favorite things in life.🤍</p>
+
+        <p>so, lets's start this new chapter together, shall we? semoha di 2027 ini kita masih bisa saling menggenggam, saling support, saling sayang, dan menciptakan banyak cerita yang bisa kita kenang nanti.</p>
+
+        <p>sekali lagi, HAPPY NEW YEAR, MY LOVE!!!<br>
+        semoga tahun ini lebih banyak bahagianya, lebih sedikit nangisnya, lebih banyak ketawanya, dan semoga aku masih jadi salah satu alasa kamu tersenyum setiap hari. heheh, agak narsis dikit gapapaa kan?😭</p>
+
+        <p>i love you, more than these words can explain. jangan bosen-bosen sama aku yaaa. let's make 2027 our beautiful chapter!!🫶🏻</p>
+
+        <p>stay healthy, stay happy, and stay with me.<br>
+        love youuu so muchhhh, sayanggggg!!💗</p>
+
+        <p>with lots of love.</p>
+      </div>
+
+      <button class="btn" onclick="restart()">ulangi dari awal 🔄</button>
+    </div>
+  </section>
+
+  <script>
+    const PASSWORD = "30092026";
+    let inputPwd = "";
+
+    // Buat indikator hati sesuai panjang password (8 hati)
+    const dotsWrap = document.getElementById("heartDots");
+    function renderDots() {
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < PASSWORD.length; i++) {
+        const span = document.createElement("span");
+        span.className = "dot" + (i < inputPwd.length ? " filled" : "");
+        span.textContent = i < inputPwd.length ? "💗" : "♡";
+        dotsWrap.appendChild(span);
+      }
+    }
+    renderDots();
+
+    function pressNum(n) {
+      if (inputPwd.length >= PASSWORD.length) return;
+      inputPwd += n;
+      document.getElementById("pwdErr").textContent = "";
+      renderDots();
+
+      if (inputPwd.length === PASSWORD.length) {
+        setTimeout(() => {
+          if (inputPwd === PASSWORD) {
+            launchConfetti();
+            startMusic();
+            goTo(2);
+          } else {
+            const card = document.getElementById("pwdCard");
+            card.classList.remove("shake");
+            void card.offsetWidth;
+            card.classList.add("shake");
+            document.getElementById("pwdErr").textContent = "yahh salah password hihii 🙈 coba lagi yaaa";
+            inputPwd = "";
+            renderDots();
+          }
+        }, 180);
+      }
+    }
+
+    function delNum() {
+      inputPwd = inputPwd.slice(0, -1);
+      renderDots();
+    }
+
+    function teaseThink() {
+      document.getElementById("teaseMsg").textContent =
+        "LAHHH kok mikir-mikir 😭 ayoo dong sayang, masa nggak excited sama aku?!";
+    }
+
+    function goTo(n) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page" + n).classList.add("active");
+      if (n === 5 || n === 7) launchConfetti();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restart() {
+      inputPwd = "";
+      renderDots();
+      document.getElementById("pwdErr").textContent = "";
+      document.getElementById("teaseMsg").textContent = "";
+      goTo(1);
+    }
+
+    // Floating hearts background
+    const heartEmojis = ["💗", "💖", "💕", "🤍", "🌸", "✨"];
+    const heartsBg = document.getElementById("heartsBg");
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement("div");
+      el.className = "floating-heart";
+      el.textContent = heartEmojis[i % heartEmojis.length];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (16 + Math.random() * 14) + "px";
+      el.style.animationDuration = (6 + Math.random() * 6) + "s";
+      el.style.animationDelay = (Math.random() * 8) + "s";
+      heartsBg.appendChild(el);
+    }
+
+    // Konfeti
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ["#ff5c93", "#ff8ab5", "#ffd1e1", "#ffffff", "#ffb3c6", "#e84b82"];
+      particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        w: 6 + Math.random() * 7,
+        h: 10 + Math.random() * 10,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2 + Math.random() * 3.8,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.2
+      }));
+      if (!animId) renderConfetti();
+    }
+
+    function renderConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      particles = particles.filter(p => p.y < canvas.height + 30);
+      if (particles.length > 0) animId = requestAnimationFrame(renderConfetti);
+      else animId = null;
+    }
+
+    // Musik Latar dari file lagu.mp3
+    const bgMusic = document.getElementById("bgMusic");
+    let isPlaying = false;
+
+    function startMusic() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        updateMusicBtn();
+      }).catch(() => {});
+    }
+
+    function stopMusic() {
+      bgMusic.pause();
+      isPlaying = false;
+      updateMusicBtn();
+    }
+
+    function toggleMusic() {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    }
+
+    function updateMusicBtn() {
+      document.getElementById("musicBtn").textContent = isPlaying ? "🔊 Musik: On" : "🔇 Musik: Off";
+    }
+  </script>
+</body>
+</html>
